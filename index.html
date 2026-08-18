@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pakistan Clothing Size Guide & Calculator</title>
+
+  <meta name="description" content="A simple clothing size guide to help shoppers understand measurements and find a comfortable clothing size.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 45px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 36px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 18px;
+      color: #ddd;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      margin-bottom: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      background: #111;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #333;
+    }
+
+    #result {
+      margin-top: 25px;
+      padding: 20px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    a {
+      color: #111;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Pakistan Clothing Size Guide</h1>
+  <p>A simple guide to help you understand clothing measurements and fit.</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Find Your Approximate Size</h2>
+
+    <label for="gender">Select category</label>
+    <select id="gender">
+      <option value="men">Men</option>
+      <option value="women">Women</option>
+    </select>
+
+    <label for="chest">Chest measurement (inches)</label>
+    <input type="number" id="chest" placeholder="Example: 40">
+
+    <label for="waist">Waist measurement (inches)</label>
+    <input type="number" id="waist" placeholder="Example: 34">
+
+    <button onclick="calculateSize()">Find My Approximate Size</button>
+
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>How to Measure Yourself</h2>
+
+    <p>
+      Use a soft measuring tape and keep it comfortably around your body.
+      Avoid pulling the tape too tightly.
+    </p>
+
+    <p>
+      For chest measurement, measure around the fullest part of your chest.
+      For waist measurement, measure around your natural waist.
+    </p>
+
+    <p>
+      Remember that sizing can vary between brands and individual clothing
+      styles, so measurements should always be checked against the specific
+      size chart when available.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>About This Guide</h2>
+
+    <p>
+      This project provides a general reference for people shopping for
+      clothing and trying to understand garment sizing. It is intended as
+      a helpful starting point rather than a replacement for individual
+      brand size charts.
+    </p>
+
+    <p>
+      Looking for modern everyday clothing? Visit
+      <a href="https://www.ismailsclothing.com/" target="_blank" rel="noopener">
+        Ismails Clothing
+      </a>
+      to explore clothing for men and women.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  Pakistan Clothing Size Guide · A community fashion resource
+</footer>
+
+<script>
+function calculateSize() {
+  const gender = document.getElementById("gender").value;
+  const chest = parseFloat(document.getElementById("chest").value);
+  const waist = parseFloat(document.getElementById("waist").value);
+  const result = document.getElementById("result");
+
+  if (!chest || !waist) {
+    result.style.display = "block";
+    result.innerHTML = "Please enter both your chest and waist measurements.";
+    return;
+  }
+
+  let size = "M";
+
+  if (gender === "men") {
+    if (chest < 36 && waist < 30) {
+      size = "S";
+    } else if (chest <= 40 && waist <= 34) {
+      size = "M";
+    } else if (chest <= 44 && waist <= 38) {
+      size = "L";
+    } else if (chest <= 48 && waist <= 42) {
+      size = "XL";
+    } else {
+      size = "XXL";
+    }
+  } else {
+    if (chest < 34 && waist < 28) {
+      size = "S";
+    } else if (chest <= 38 && waist <= 32) {
+      size = "M";
+    } else if (chest <= 42 && waist <= 36) {
+      size = "L";
+    } else if (chest <= 46 && waist <= 40) {
+      size = "XL";
+    } else {
+      size = "XXL";
+    }
+  }
+
+  result.style.display = "block";
+
+  result.innerHTML =
+    "<strong>Your approximate size: " + size + "</strong>" +
+    "<br><br>" +
+    "This is only a general estimate. Always check the specific brand's size chart before purchasing.";
+}
+</script>
+
+</body>
+</html>
